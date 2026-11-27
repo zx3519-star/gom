@@ -188,6 +188,13 @@ p {
   margin: 0 0 14px;
 }
 
+h1 .sub {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--brown-deep);
+  font-size: 22px;
+}
+
 .lead {
   max-width: 460px;
   color: var(--muted);
