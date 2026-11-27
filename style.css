@@ -1,0 +1,437 @@
+/* 곰 소개 페이지: 꿀빛 크림 바탕, 동글동글한 카드, 곰 귀 · 발바닥 장식 */
+:root {
+  --bg: #fdf6ec;
+  --bg-deep: #f6e6cf;
+  --text: #3b2a1d;
+  --muted: #7a6553;
+  --line: #ecdcc4;
+  --card: #fffdf9;
+  --brown: #c8823f;
+  --brown-deep: #a0612e;
+  --honey: #f6c26b;
+  --cheek: #f4b6a6;
+  --focus: #8a4f1e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: 'Pretendard', -apple-system, 'Malgun Gothic', sans-serif;
+  font-size: 16.5px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+.brand {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-weight: 400;
+}
+
+.top,
+main,
+.bottom {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.brand {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 24px;
+  text-decoration: none;
+}
+
+.beta {
+  padding: 0 8px;
+  color: #fff;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.8;
+  background: var(--brown-deep);
+  border-radius: 999px;
+}
+
+.top-link {
+  padding: 6px 14px;
+  color: var(--brown-deep);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+}
+
+.top-link:hover {
+  border-color: var(--brown);
+}
+
+/* 첫 화면: 곰 얼굴(귀 둘 + 볼) 안에 로고 */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 0 40px;
+  text-align: center;
+}
+
+.face {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  margin-bottom: 28px;
+}
+
+.face::before,
+.face::after {
+  /* 곰 귀 */
+  position: absolute;
+  top: -10px;
+  width: 46px;
+  height: 46px;
+  background: var(--brown);
+  border: 8px solid var(--bg-deep);
+  border-radius: 50%;
+  content: '';
+}
+
+.face::before {
+  left: -4px;
+}
+
+.face::after {
+  right: -4px;
+}
+
+.face-in {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: var(--card);
+  border: 3px solid var(--line);
+  border-radius: 50%;
+  box-shadow: 0 10px 24px rgba(160, 97, 46, 0.14);
+}
+
+.face-in img {
+  width: 76px;
+}
+
+.cheek {
+  position: absolute;
+  bottom: 30px;
+  z-index: 2;
+  width: 16px;
+  height: 10px;
+  background: var(--cheek);
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.cheek.l {
+  left: 18px;
+}
+
+.cheek.r {
+  right: 18px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 44px;
+  line-height: 1.25;
+}
+
+h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+.lead {
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 17.5px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 14px 28px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--brown-deep);
+  border-radius: 999px;
+  box-shadow: 0 6px 0 #7d4a22;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.button:hover {
+  transform: translateY(2px);
+  box-shadow: 0 4px 0 #7d4a22;
+}
+
+.button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* 세 걸음: 발바닥 번호 */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 24px 22px 22px;
+  text-align: center;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 28px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.paw {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 8px;
+  font-family: 'Jua', sans-serif;
+  font-size: 18px;
+}
+
+.paw svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--honey);
+}
+
+.paw span {
+  position: relative;
+  padding-bottom: 6px;
+  color: var(--text);
+}
+
+.feats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feat {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 20px 22px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 24px;
+}
+
+.feat .ico {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  font-size: 21px;
+  background: var(--bg-deep);
+  border-radius: 50%;
+}
+
+.feat p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.end {
+  margin: 64px 0 72px;
+  padding: 40px 24px;
+  text-align: center;
+  background: var(--bg-deep);
+  border-radius: 32px;
+}
+
+.end h2 {
+  margin-bottom: 18px;
+  font-size: 26px;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: space-between;
+  padding-top: 22px;
+  padding-bottom: 40px;
+  color: var(--muted);
+  font-size: 14px;
+  border-top: 2px dashed var(--line);
+}
+
+.bottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.bottom a {
+  text-decoration: none;
+}
+
+.bottom a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* 약관 · 방침 문서 */
+.doc {
+  max-width: 720px;
+  margin: 24px auto 64px;
+  padding: 36px 40px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 28px;
+}
+
+.doc h1 {
+  font-size: 32px;
+}
+
+.doc h2 {
+  margin-top: 30px;
+  font-size: 20px;
+}
+
+.doc p,
+.doc li {
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.doc ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.doc .date {
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .top,
+  main,
+  .bottom {
+    padding: 0 16px;
+  }
+
+  .bottom {
+    padding-top: 22px;
+    padding-bottom: 40px;
+  }
+
+  .hero {
+    padding: 36px 0 28px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .steps,
+  .feats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .feats {
+    margin-top: 40px;
+  }
+
+  .doc {
+    padding: 26px 20px;
+    border-radius: 22px;
+  }
+}

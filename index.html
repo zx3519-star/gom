@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>곰 — 아크릴 굿즈 도안 에디터</title>
+  <meta name="description" content="그림을 넣고 상품을 고르면 칼선·화이트가 자동으로. 주문 파일까지 만들어 주는 Windows용 굿즈 도안 앱.">
+  <meta property="og:title" content="곰">
+  <meta property="og:description" content="그림 한 장으로 굿즈 주문 파일까지.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="paw" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="42" rx="15" ry="13"/>
+      <ellipse cx="13" cy="26" rx="6.5" ry="8"/>
+      <ellipse cx="25" cy="15" rx="6.5" ry="8.5"/>
+      <ellipse cx="39" cy="15" rx="6.5" ry="8.5"/>
+      <ellipse cx="51" cy="26" rx="6.5" ry="8"/>
+    </symbol>
+  </svg>
+
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="26" height="26">곰<span class="beta">BETA</span></a>
+    <a class="top-link" href="https://github.com/zx3519-star/gom/releases/latest">내려받기</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="face" aria-hidden="true">
+        <div class="face-in"><img src="icon.svg" alt=""></div>
+        <span class="cheek l"></span><span class="cheek r"></span>
+      </div>
+      <h1>그림 한 장이면<br>굿즈 도안 끝!</h1>
+      <p class="lead">아크릴 키링 · 스탠드 · 스티커 칼선과 화이트를 곰이 알아서 그려 드려요.</p>
+      <p class="actions">
+        <a class="button" data-download href="https://github.com/zx3519-star/gom/releases/latest">Windows용 내려받기</a>
+        <span class="note"><span data-version>v0.72.0</span> · 무료 베타 · Windows 10, 11</span>
+      </p>
+    </section>
+
+    <ol class="steps" aria-label="만드는 순서">
+      <li class="card">
+        <span class="paw"><svg><use href="#paw"/></svg><span>1</span></span>
+        <h2>그림 넣기</h2>
+        <p>PNG를 끌어다 놓기</p>
+      </li>
+      <li class="card">
+        <span class="paw"><svg><use href="#paw"/></svg><span>2</span></span>
+        <h2>상품 고르기</h2>
+        <p>칼선 · 화이트 · 고리 자동</p>
+      </li>
+      <li class="card">
+        <span class="paw"><svg><use href="#paw"/></svg><span>3</span></span>
+        <h2>내보내기</h2>
+        <p>업체 레이어 그대로 PDF · AI</p>
+      </li>
+    </ol>
+
+    <ul class="feats">
+      <li class="feat"><span class="ico" aria-hidden="true">🧸</span><div><h2>상품 여러 가지</h2><p>키링, 스탠드, 코롯토, 렌티큘러, 디오라마, 스티커</p></div></li>
+      <li class="feat"><span class="ico" aria-hidden="true">🍯</span><div><h2>3D 미리보기</h2><p>홀로그램 · 글리터까지 돌려 보고 사진 저장</p></div></li>
+      <li class="feat"><span class="ico" aria-hidden="true">🎨</span><div><h2>인쇄 색 확인</h2><p>CMYK 색 · 업체 ICC로 미리 보기</p></div></li>
+      <li class="feat"><span class="ico" aria-hidden="true">📏</span><div><h2>실제 크기</h2><p>화면에서 진짜 크기로 맞춰 보기</p></div></li>
+    </ul>
+
+    <section class="end">
+      <h2>지금 곰이랑 만들어 봐요</h2>
+      <a class="button" data-download href="https://github.com/zx3519-star/gom/releases/latest">Windows용 내려받기</a>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <span>곰 <span data-version>v0.72.0</span></span>
+    <nav aria-label="안내">
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용정책</a>
+      <a href="https://github.com/zx3519-star/gom/releases">지난 버전</a>
+      <a href="https://github.com/zx3519-star/gom/issues">문의</a>
+    </nav>
+  </footer>
+  <script>
+    // 최신 릴리스의 버전과 설치 파일로 바꾼다. 실패하면 적어 둔 값과 릴리스 페이지 링크가 그대로 남는다.
+    fetch('https://api.github.com/repos/zx3519-star/gom/releases/latest')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((release) => {
+        document.querySelectorAll('[data-version]').forEach((el) => { el.textContent = release.tag_name })
+        const exe = release.assets.find((a) => a.name.endsWith('-setup.exe'))
+        if (exe) document.querySelectorAll('[data-download]').forEach((el) => { el.href = exe.browser_download_url })
+      })
+      .catch(() => {})
+  </script>
+</body>
+</html>
