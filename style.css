@@ -233,61 +233,11 @@ a:focus-visible {
   font-size: 14px;
 }
 
-/* 세 걸음: 발바닥 번호 */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.card {
-  padding: 24px 22px 22px;
-  text-align: center;
-  background: var(--card);
-  border: 2px solid var(--line);
-  border-radius: 28px;
-}
-
-.card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.paw {
-  position: relative;
-  display: inline-flex;
-  align-items: flex-end;
-  justify-content: center;
-  width: 54px;
-  height: 54px;
-  margin-bottom: 8px;
-  font-family: 'Jua', sans-serif;
-  font-size: 18px;
-}
-
-.paw svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--honey);
-}
-
-.paw span {
-  position: relative;
-  padding-bottom: 6px;
-  color: var(--text);
-}
-
 .feats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
-  margin: 56px 0 0;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -420,14 +370,9 @@ a:focus-visible {
     font-size: 34px;
   }
 
-  .steps,
   .feats {
     grid-template-columns: 1fr;
     gap: 12px;
-  }
-
-  .feats {
-    margin-top: 40px;
   }
 
   .doc {
